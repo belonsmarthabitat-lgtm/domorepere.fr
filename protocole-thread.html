@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Protocole Thread en domotique : fonctionnement, Matter et Border Router — DomoRepère</title>
+<meta content="Thread en domotique : découvrez comment fonctionne ce réseau maillé IP, son lien avec Matter, le rôle du Border Router et quoi vérifier avant d’acheter." name="description"/>
+<link href="https://domorepere.fr/protocole-thread.html" rel="canonical"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="#0d665d" name="theme-color"/>
+<meta content="article" property="og:type"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="DomoRepère" property="og:site_name"/>
+<meta content="Protocole Thread en domotique : fonctionnement, Matter et Border Router — DomoRepère" property="og:title"/>
+<meta content="Comprendre Thread, son lien avec Matter, le rôle du Thread Border Router et les points à vérifier avant d’acheter un appareil Matter over Thread." property="og:description"/>
+<meta content="https://domorepere.fr/protocole-thread.html" property="og:url"/>
+<meta content="https://domorepere.fr/assets/brand/social-card.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Thread en domotique : fonctionnement, Matter et Border Router" name="twitter:title"/>
+<meta content="Thread, Matter, Border Router et Home Assistant : comprendre qui fait quoi avant d’acheter." name="twitter:description"/>
+<meta content="https://domorepere.fr/assets/brand/social-card.png" name="twitter:image"/>
+<link href="assets/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/icons/favicon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="assets/icons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --primary:#0d665d;--primary-hover:#084f49;--primary-soft:#eaf5f2;
+  --secondary:#273436;--accent:#c9aa72;--accent-soft:#f8f1e5;
+  --bg-light:#f6f8f7;--card-bg:#fff;--text-dark:#273436;--text-main:#3d4b4d;
+  --text-muted:#6d7b7d;--border:#dce5e3;--danger:#a33d36;--danger-bg:#fff4f1;
+  --radius:16px;--shadow:0 8px 24px rgba(39,52,54,.07)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--text-main);background:var(--bg-light);line-height:1.7}
+a{color:var(--primary);text-decoration:none;transition:.2s ease}
+a:hover{color:var(--primary-hover)}
+img{max-width:100%;height:auto}
+
+.site-header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.nav-container{max-width:1200px;margin:0 auto;padding:.85rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--secondary);font-size:1.2rem;font-weight:800;white-space:nowrap}
+.logo img{height:48px;width:auto;display:block}
+.logo strong{color:var(--primary)}
+nav ul{display:flex;list-style:none;gap:1.55rem;align-items:center}
+nav a{color:var(--secondary);font-weight:650;font-size:.92rem}
+nav a:hover,nav a.active{color:var(--primary)}
+
+.article-hero{background:linear-gradient(132deg,#273436 0%,#1f3434 48%,#0d665d 120%);color:#fff;padding:4.6rem 1.5rem 3.6rem;position:relative;overflow:hidden}
+.article-hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(201,170,114,.28);right:-160px;top:-210px}
+.article-hero-inner{max-width:920px;margin:0 auto;position:relative;z-index:1}
+.breadcrumb{font-size:.86rem;color:#c6d2d1;margin-bottom:1.1rem}
+.breadcrumb a{color:#e6cf9f}
+.eyebrow{color:#e5c995;font-size:.78rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;margin-bottom:.75rem}
+h1{font-size:clamp(2.05rem,5vw,3.45rem);line-height:1.08;letter-spacing:-.035em;max-width:900px}
+.lead{margin-top:1rem;max-width:780px;color:#d3dddd;font-size:1.06rem}
+.meta{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin-top:1.35rem;color:#c5d1cf;font-size:.88rem}
+
+.page-wrap{max-width:1100px;margin:0 auto;padding:2.6rem 1.5rem 4rem}
+.content-grid{display:grid;grid-template-columns:minmax(0,760px) 250px;gap:2rem;align-items:start}
+.article-shell{min-width:0}
+.article-body{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:2.2rem}
+.article-body>p:first-child{font-size:1.06rem;color:var(--text-dark)}
+.article-body h2{color:var(--secondary);font-size:1.55rem;line-height:1.25;margin:2.3rem 0 .85rem;padding-top:.2rem;scroll-margin-top:105px}
+.article-body h2:first-of-type{margin-top:1.6rem}
+.article-body h3{color:var(--secondary);font-size:1.15rem;line-height:1.35;margin:1.6rem 0 .55rem;scroll-margin-top:105px}
+.article-body p{margin-bottom:1.1rem}
+.article-body ul,.article-body ol{margin:0 0 1.4rem 1.25rem}
+.article-body li{margin-bottom:.55rem;padding-left:.15rem}
+
+.highlight-box,.highlight,.callout{background:var(--primary-soft)!important;border:1px solid #cfe7e1!important;border-left:5px solid var(--primary)!important;border-radius:12px!important;padding:1.15rem 1.2rem!important;margin:1.5rem 0!important;color:var(--text-main)!important}
+.affiliate-box{background:var(--accent-soft)!important;border:1px solid #ead7b4!important;border-left:5px solid var(--accent)!important;border-radius:12px!important;padding:1.2rem!important;margin:1.5rem 0!important}
+.affiliate-box-title{color:#725b34!important;font-weight:800!important;margin-bottom:.4rem!important}
+.field-note{background:#fbfcfc;border:1px dashed #b8cbc7;border-radius:12px;padding:1.05rem 1.15rem;margin:1.5rem 0}
+.field-note strong{color:var(--primary)}
+.question-box{background:var(--secondary);color:#edf3f2;border-radius:14px;padding:1.35rem;margin:1.7rem 0}
+.question-box strong{color:#efd59f}
+.question-box p:last-child{margin-bottom:0}
+
+.checklist{background:var(--bg-light);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-top:1rem}
+.checklist-item{display:flex;gap:.75rem;margin-bottom:1rem}
+.checklist-item:last-child{margin-bottom:0}
+
+.comparison-table-wrapper{overflow-x:auto;margin:1.6rem 0}
+.comparison-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.comparison-table th,.comparison-table td{padding:.75rem .85rem;border:1px solid var(--border);text-align:left;vertical-align:top}
+.comparison-table th{background:var(--primary-soft);color:var(--secondary)}
+
+.article-figure{margin:1.8rem 0}
+.article-figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.article-figure figcaption{font-size:.82rem;color:var(--text-muted);margin-top:.55rem;line-height:1.45}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.78rem 1rem;border-radius:10px;font-size:.91rem;font-weight:750}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover);color:#fff}
+.btn-affiliate{background:var(--accent);color:var(--secondary)}
+.btn-affiliate:hover{background:#b9975c;color:var(--secondary)}
+
+.next-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.3rem}
+.next-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.1rem;box-shadow:var(--shadow)}
+.next-card span{display:block;color:var(--primary);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.next-card strong{color:var(--secondary);line-height:1.35}
+
+.sidebar{position:sticky;top:88px}
+.side-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.15rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.side-card h2{font-size:1rem;color:var(--secondary);margin-bottom:.65rem}
+.side-card ul{list-style:none}
+.side-card li+li{margin-top:.55rem}
+.side-card a{font-size:.88rem;line-height:1.35}
+.side-card p{font-size:.88rem;color:var(--text-muted)}
+
+footer{background:var(--secondary);color:#b8c4c3;padding:2.4rem 1.5rem;text-align:center;font-size:.875rem;border-top:4px solid var(--accent)}
+footer a{color:#e2ebe9}
+.footer-tagline{color:#dfc596;font-weight:650;margin-top:.65rem}
+
+@media(max-width:900px){
+  .content-grid{grid-template-columns:1fr}
+  .sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .side-card{margin:0}
+}
+@media(max-width:720px){
+  .nav-container{flex-direction:column;gap:.7rem;padding:.7rem 1rem}
+  nav ul{flex-wrap:wrap;justify-content:center;gap:.55rem 1rem}
+  .article-hero{padding:3.6rem 1rem 3rem}
+  .page-wrap{padding:2rem 1rem 3rem}
+  .article-body{padding:1.35rem}
+  .sidebar,.next-links{grid-template-columns:1fr}
+}
+
+.skip-link{position:fixed;left:1rem;top:.75rem;z-index:9999;padding:.7rem 1rem;border-radius:10px;background:var(--primary);color:#fff;font-weight:800;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0);color:#fff;outline:3px solid var(--accent);outline-offset:3px}
+main:focus{outline:none}
+</style>
+<link href="assets/css/article-layout-v2.css" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Article",
+  "headline":"Thread en domotique : comment fonctionne ce protocole et quel est son lien avec Matter ?",
+  "description":"Guide pratique pour comprendre le protocole Thread, son lien avec Matter, le rôle du Thread Border Router et son fonctionnement avec Home Assistant.",
+  "inLanguage":"fr-FR",
+  "mainEntityOfPage":"https://domorepere.fr/protocole-thread.html",
+  "datePublished":"2026-11-30",
+  "dateModified":"2026-11-30",
+  "author":{"@type":"Person","name":"Yohann DESCAMPS"},
+  "publisher":{"@type":"Organization","name":"DomoRepère","url":"https://domorepere.fr/"}
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+<header class="site-header">
+<div class="nav-container">
+<a class="logo" href="index.html">
+<img alt="Logo DomoRepère" src="assets/brand/logo.png"/>
+<span>Domo<strong>Repère</strong></span>
+</a>
+<nav aria-label="Navigation principale">
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="index.html#quiz">Guide interactif</a></li>
+<li><a class="active" href="articles.html">Guides &amp; articles</a></li>
+<li><a href="mon-installation.html">Le Lab</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+<div aria-hidden="true" class="reading-progress"><span></span></div>
+</header>
+<main id="contenu-principal" tabindex="-1">
+<section class="article-hero">
+<div class="article-hero-inner">
+<div class="breadcrumb"><a href="index.html">Accueil</a> › <a href="articles.html">Guides</a> › Protocoles &amp; technologies</div>
+<div class="eyebrow">Thread • Matter • réseau IP</div>
+<h1>Thread en domotique : comment fonctionne ce protocole et quel est son lien avec Matter ?</h1>
+<p class="lead">Thread apparaît de plus en plus sur les objets Matter, mais les deux technologies ne jouent pas le même rôle. Voici comment fonctionne ce réseau maillé IP, à quoi sert un Border Router et ce qu’il faut vérifier avant d’acheter.</p>
+<div class="meta"><span>⏱️ 13 min</span><span>🗓️ Publié le 30 novembre 2026</span><span>📚 Protocoles &amp; technologies</span></div>
+</div>
+</section>
+<div class="page-wrap"><div class="content-grid"><div class="article-shell">
+<article class="article-body">
+<p>Quand on découvre les nouveaux objets connectés, deux logos apparaissent de plus en plus souvent côte à côte : <strong>Matter</strong> et <strong>Thread</strong>.</p>
+<p>Et c’est là que les choses commencent à devenir confuses.</p>
+<p>Matter utilise-t-il Thread ? Thread remplace-t-il Zigbee ? Faut-il acheter une nouvelle box ? Pourquoi certains appareils Matter utilisent le Wi-Fi et d’autres Thread ? Et surtout : à quoi sert exactement ce fameux <strong>Thread Border Router</strong> dont parlent les fabricants ?</p>
+<p>La bonne nouvelle, c’est que le principe est moins compliqué qu’il n’y paraît.</p>
+<div class="highlight-box">
+<strong>Le point clé :</strong> Thread transporte les données. Matter définit comment les appareils se comprennent. Un appareil Matter peut utiliser Thread, mais aussi le Wi-Fi ou l’Ethernet. Et inversement, un appareil Thread n’est pas obligatoirement compatible Matter.
+</div>
+<h2 id="1-thread-en-30-secondes">1. Thread en 30 secondes : ce qu’il faut retenir</h2>
+<p>Thread est un <strong>réseau sans fil maillé basse consommation</strong>, conçu pour les objets connectés.</p>
+<p>Il utilise la bande 2,4 GHz et la technologie radio IEEE 802.15.4, comme Zigbee, mais avec une différence importante : <strong>Thread utilise directement IP, plus précisément IPv6</strong>.</p>
+<p>Concrètement :</p>
+<ul>
+<li>les appareils Thread peuvent former un réseau maillé ;</li>
+<li>certains appareils alimentés en permanence peuvent relayer les communications ;</li>
+<li>les appareils sur batterie peuvent fonctionner avec une consommation réduite ;</li>
+<li>le réseau n’a pas besoin d’un coordinateur unique pour fonctionner ;</li>
+<li>Thread est conçu pour transporter des protocoles applicatifs comme Matter.</li>
+</ul>
+<p>Il est particulièrement adapté aux équipements qui échangent peu de données : capteurs, serrures, boutons, thermostats, prises et éclairages. En revanche, ce n’est pas un réseau destiné à transporter le flux vidéo d’une caméra.</p>
+<h2 id="2-protocole-domotique">2. Thread est-il vraiment un protocole domotique ?</h2>
+<p>Oui, mais le mot <strong>protocole</strong> peut prêter à confusion.</p>
+<p>Thread définit surtout <strong>comment les appareils communiquent sur le réseau</strong>. Il ne définit pas nécessairement ce que signifie une commande comme allumer une lampe, ouvrir une serrure, modifier une température ou lire un capteur.</p>
+<p>Pour ça, il faut une couche supplémentaire. C’est exactement le rôle que peut jouer Matter.</p>
+<div class="question-box">
+<p><strong>Une image simple :</strong> Thread peut être vu comme le réseau routier ; Matter comme le langage utilisé par les véhicules qui circulent dessus.</p>
+<p>Le réseau transporte les messages. Matter permet de comprendre ce qu’ils veulent dire.</p>
+</div>
+<h2 id="3-reseau-thread">3. Comment fonctionne un réseau Thread ?</h2>
+<p>Thread fonctionne en <strong>maillage</strong>. Cela signifie que tous les appareils ne communiquent pas obligatoirement directement avec le Border Router.</p>
+<p>Certains équipements alimentés en permanence peuvent participer au transport des données et améliorer la couverture du réseau. À l’inverse, un petit capteur sur pile peut rester endormi une grande partie du temps pour économiser son énergie.</p>
+<h3>Les appareils sur batterie</h3>
+<p>Ce sont typiquement des capteurs, boutons ou serrures. Ils privilégient l’autonomie et ne servent généralement pas à relayer les communications des autres appareils.</p>
+<h3>Les appareils alimentés en permanence</h3>
+<p>Certaines prises, lampes ou équipements secteur peuvent participer au maillage et transmettre les messages des autres appareils.</p>
+<h3>Le Thread Border Router</h3>
+<p>C’est la passerelle entre le réseau Thread et le réseau IP classique de la maison. Et c’est un rôle essentiel à comprendre.</p>
+<h2 id="4-matter-thread">4. Matter et Thread : pourquoi les deux sont-ils toujours associés ?</h2>
+<p><strong>Matter n’est pas un protocole radio.</strong> Il fonctionne au-dessus d’IP.</p>
+<p>Un appareil Matter peut donc utiliser plusieurs types de réseaux :</p>
+<h3>Matter over Wi-Fi</h3>
+<p>Une prise ou une lampe peut se connecter au Wi-Fi de la maison et utiliser Matter pour communiquer avec Home Assistant, Apple Home ou Google Home.</p>
+<h3>Matter over Thread</h3>
+<p>Une serrure ou un capteur basse consommation peut utiliser Thread pour rejoindre le réseau, puis Matter pour communiquer avec le contrôleur domotique.</p>
+<h3>Matter over Ethernet</h3>
+<p>Certains appareils fixes peuvent utiliser une connexion filaire.</p>
+<div class="highlight-box">
+<strong>À retenir :</strong> Matter est le langage. Thread peut être le réseau qui transporte ce langage.
+</div>
+<h2 id="5-thread-pas-toujours-matter">5. Un appareil Thread est-il forcément Matter ?</h2>
+<p>Non.</p>
+<p>Thread peut transporter plusieurs protocoles applicatifs. Un appareil peut donc utiliser Thread avec Matter, Apple HomeKit ou un autre protocole compatible.</p>
+<p>Le logo Thread seul ne garantit donc pas que l’équipement pourra être ajouté comme appareil Matter.</p>
+<p>Avant d’acheter, il faut vérifier séparément <strong>quel réseau utilise l’appareil</strong> et <strong>quel protocole applicatif il utilise</strong>. Pour un équipement Matter over Thread, les deux doivent être clairement indiqués.</p>
+<h2 id="6-border-router">6. Thread Border Router : à quoi sert-il exactement ?</h2>
+<p>Le Thread Border Router, souvent abrégé <strong>TBR</strong>, fait le lien entre le réseau Thread et le reste du réseau IP de la maison.</p>
+<p>Il possède généralement une interface Thread en 2,4 GHz et une connexion Ethernet ou Wi-Fi vers le réseau local. Son travail consiste essentiellement à <strong>router les paquets</strong>.</p>
+<p>Il ne décide pas que ta lampe doit s’allumer. Il ne décide pas que ta serrure doit s’ouvrir. Il ne crée pas non plus les automatisations.</p>
+<div class="field-note">
+<strong>Point technique important :</strong> Thread Border Router et contrôleur Matter ne sont pas la même fonction. Un même appareil peut réunir les deux rôles, mais ils restent distincts.
+</div>
+<h2 id="7-box-hub">7. Faut-il une box ou un hub pour utiliser Thread ?</h2>
+<p>La réponse « Thread fonctionne sans hub » est trop simpliste.</p>
+<p>Thread ne fonctionne effectivement pas comme Zigbee avec un coordinateur central unique indispensable au réseau. Mais si tu veux qu’un appareil Thread communique avec Home Assistant, Apple Home, Google Home ou un autre système situé sur ton réseau local, tu as besoin d’un <strong>Thread Border Router</strong>.</p>
+<p>Et si l’appareil utilise Matter, tu as également besoin d’un <strong>contrôleur Matter</strong>.</p>
+<p>Ces fonctions peuvent être intégrées dans différents équipements : HomePod, Apple TV compatible, Google Nest Hub, certains hubs Aqara, certains appareils Amazon ou Home Assistant avec une radio Thread adaptée.</p>
+<p>Tu possèdes donc peut-être déjà un Border Router sans le savoir. Pour comprendre plus largement le rôle d’une centrale dans une installation, consulte notre guide <a href="box-domotique.html"><strong>Faut-il une box domotique ?</strong></a>.</p>
+<h2 id="8-thread-zigbee-wifi">8. Thread, Zigbee et Wi-Fi : quelles différences ?</h2>
+<p>Thread et Zigbee utilisent tous les deux la radio IEEE 802.15.4 dans la bande 2,4 GHz. Ils peuvent donc sembler très proches, mais leur architecture réseau est différente.</p>
+<h3>Zigbee</h3>
+<p>Zigbee possède son propre fonctionnement réseau et son propre modèle applicatif. Un coordinateur Zigbee gère le réseau et une passerelle doit généralement traduire les informations pour les autres systèmes.</p>
+<h3>Thread</h3>
+<p>Thread est directement basé sur IP. Les équipements utilisent IPv6, ce qui facilite leur intégration dans une architecture réseau IP moderne.</p>
+<h3>Wi-Fi</h3>
+<p>Le Wi-Fi utilise également IP, mais il est conçu pour transporter beaucoup plus de données. Il consomme généralement davantage d’énergie et convient moins à certains petits capteurs fonctionnant longtemps sur batterie.</p>
+<p>Thread occupe donc une position intéressante : faible consommation, maillage et architecture IP. Cela ne signifie pas qu’il est automatiquement « meilleur » que Zigbee.</p>
+<p>Pour comparer réellement les technologies selon ton installation, consulte notre <a href="article-2.html"><strong>comparatif des protocoles domotiques</strong></a> et notre <a href="protocole-zigbee.html"><strong>guide Zigbee</strong></a>.</p>
+<h2 id="9-home-assistant">9. Thread dans Home Assistant : qui fait quoi ?</h2>
+<p>Home Assistant permet de gérer des appareils Thread, mais plusieurs composants interviennent.</p>
+<h3>L’intégration Thread</h3>
+<p>Elle permet notamment à Home Assistant de détecter les réseaux Thread présents dans la maison et de gérer leurs identifiants.</p>
+<h3>Le Border Router</h3>
+<p>Home Assistant peut utiliser un Border Router externe déjà présent dans la maison. Il n’est donc pas obligatoire que Home Assistant fournisse lui-même la radio Thread.</p>
+<h3>Le contrôleur Matter</h3>
+<p>Lorsqu’un appareil est Matter over Thread, Home Assistant utilise son contrôleur Matter pour communiquer avec lui. Le Border Router transporte les paquets entre le réseau Thread et le LAN.</p>
+<p>Cette séparation permet une architecture assez souple : Home Assistant Green, par exemple, n’intègre pas directement de radio Thread, mais peut parfaitement utiliser un Border Router tiers.</p>
+<h2 id="10-retour-u200">10. Notre retour terrain : une Aqara U200 en Matter over Thread</h2>
+<div class="highlight-box">
+<strong>Retour d’expérience réel :</strong> la configuration ci-dessous est celle utilisée chez DomoRepère. Elle sert à illustrer les rôles Thread/Matter, pas à présenter l’Aqara U200 comme la seule serrure à choisir.
+</div>
+<p>Chez DomoRepère, nous utilisons une <strong>serrure Aqara U200</strong>. Elle communique en <strong>Matter over Thread</strong>.</p>
+<p>Dans notre installation, le réseau Thread est fourni par un <strong>Aqara Hub M3</strong>, qui joue le rôle de Thread Border Router. Home Assistant fonctionne sur un <strong>Home Assistant Green</strong> et contrôle la serrure via Matter.</p>
+<p>La chaîne peut donc se résumer ainsi :</p>
+<p><strong>Aqara U200 → Thread → Aqara Hub M3 → réseau local → Home Assistant / Matter</strong></p>
+<p>Et c’est un excellent exemple pour comprendre que plusieurs équipements peuvent travailler ensemble sans avoir exactement le même rôle.</p>
+<p>Le M3 ne remplace pas Home Assistant. Home Assistant n’a pas besoin de communiquer directement en radio Thread avec la serrure. Le M3 assure l’accès au réseau Thread ; Home Assistant comprend et pilote la serrure grâce à Matter.</p>
+<h3>Ce que cela change concrètement</h3>
+<p>Une fois intégrée dans Home Assistant, la serrure devient un équipement exploitable dans les automatisations de la maison.</p>
+<p>Chez nous, son état participe notamment à la logique de sécurité : l’ouverture de la serrure peut désarmer l’alarme lorsque les conditions prévues sont réunies.</p>
+<p>Ce n’est donc plus simplement une serrure pilotée depuis une application Aqara. Elle devient une information utilisable par le reste de la maison.</p>
+<h3>Ce que notre installation nous a surtout appris</h3>
+<p>Matter et Thread peuvent sembler très simples lorsque tout fonctionne. Mais pour comprendre un problème éventuel, il faut savoir distinguer :</p>
+<ul>
+<li>l’appareil Matter ;</li>
+<li>son réseau Thread ;</li>
+<li>le Border Router ;</li>
+<li>le réseau IP de la maison ;</li>
+<li>le contrôleur Matter ;</li>
+<li>Home Assistant.</li>
+</ul>
+<p>Si la serrure devient inaccessible, « Matter ne marche plus » n’est donc pas forcément le bon diagnostic. Le problème peut venir d’un autre étage de cette chaîne.</p>
+<h2 id="11-plusieurs-reseaux">11. Peut-on avoir plusieurs réseaux Thread dans la même maison ?</h2>
+<p>Oui. Et c’est même une situation assez courante.</p>
+<p>Une maison peut posséder un réseau Thread Apple, Google, Aqara ou Home Assistant. Chaque réseau possède ses propres identifiants.</p>
+<p>Deux appareils Thread situés dans la même maison ne sont donc pas forcément membres du même réseau Thread.</p>
+<p>Home Assistant sait détecter plusieurs réseaux et gérer leurs identifiants. En 2026, cette partie reste cependant plus technique que ce que laisse parfois penser le logo Matter sur l’emballage.</p>
+<div class="field-note">
+<strong>À retenir :</strong> « il y a du Thread dans la maison » ne veut pas forcément dire « tous les appareils utilisent le même réseau Thread ».
+</div>
+<h2 id="12-plusieurs-border-routers">12. Peut-on avoir plusieurs Thread Border Routers ?</h2>
+<p>Oui.</p>
+<p>Thread permet d’avoir plusieurs Border Routers dans un même réseau. Cela peut améliorer la couverture et fournir plusieurs chemins vers le réseau IP.</p>
+<p>Attention toutefois à ne pas confondre <strong>plusieurs Border Routers sur le même réseau Thread</strong> et <strong>plusieurs Border Routers créant chacun leur propre réseau Thread</strong>. Ce n’est pas la même architecture.</p>
+<h2 id="13-sans-internet">13. Thread fonctionne-t-il sans Internet ?</h2>
+<p>Oui. Thread est un réseau local et ne dépend pas, par principe, d’une connexion Internet.</p>
+<p>Matter est également conçu pour permettre le contrôle local des équipements. Une coupure d’Internet ne doit donc pas, à elle seule, empêcher deux équipements Matter locaux de communiquer.</p>
+<p>En revanche, certaines fonctions annexes peuvent dépendre du cloud du constructeur : mises à jour, services distants, comptes utilisateurs ou fonctions propriétaires.</p>
+<h2 id="14-avant-achat">14. Que vérifier avant d’acheter un appareil Matter over Thread ?</h2>
+<h3>1. Le logo Matter</h3>
+<p>Thread seul ne suffit pas si ton objectif est d’intégrer l’appareil en Matter.</p>
+<h3>2. La mention Matter over Thread</h3>
+<p>Elle permet de savoir que le produit utilisera Thread plutôt que Wi-Fi pour son réseau.</p>
+<h3>3. La présence d’un Thread Border Router</h3>
+<p>Regarde d’abord ce que tu possèdes déjà. Il est inutile d’acheter systématiquement un nouveau hub si un Border Router compatible est déjà présent.</p>
+<h3>4. Le contrôleur Matter</h3>
+<p>Home Assistant, Apple Home, Google Home ou un autre écosystème doit pouvoir contrôler l’appareil.</p>
+<h3>5. Les fonctions réellement exposées par Matter</h3>
+<p>Matter améliore l’interopérabilité, mais cela ne signifie pas automatiquement que toutes les fonctions propriétaires du fabricant seront disponibles.</p>
+<h3>6. La méthode d’appairage</h3>
+<p>Le smartphone joue encore un rôle important dans l’ajout de nombreux appareils Matter over Thread et dans le transfert des identifiants Thread.</p>
+<h3>7. Le réseau existant</h3>
+<p>Si tu possèdes déjà plusieurs écosystèmes Thread, regarde à quel réseau le nouvel équipement sera réellement ajouté.</p>
+<h2 id="15-bon-choix">15. Thread est-il aujourd’hui un bon choix pour une maison évolutive ?</h2>
+<p>Oui, à condition de ne pas transformer Thread en nouvelle religion domotique.</p>
+<p>Techniquement, Thread possède plusieurs qualités très intéressantes :</p>
+<ul>
+<li>faible consommation ;</li>
+<li>réseau maillé ;</li>
+<li>communication IP native ;</li>
+<li>absence de coordinateur unique ;</li>
+<li>plusieurs Border Routers possibles ;</li>
+<li>bonne complémentarité avec Matter.</li>
+</ul>
+<p>C’est une excellente architecture pour de nombreux nouveaux équipements sur batterie. Mais cela ne signifie pas qu’il faut remplacer une installation Zigbee stable simplement parce que Thread est plus récent.</p>
+<div class="question-box">
+<p><strong>La méthode DomoRepère :</strong> on choisit d’abord en fonction du besoin et de l’installation existante, pas en fonction du logo le plus récent.</p>
+</div>
+<p>Thread mérite clairement sa place dans une installation domotique moderne. Il peut très bien cohabiter avec Zigbee, Z-Wave, Wi-Fi et d’autres technologies.</p>
+<h2 id="faq">Questions fréquentes</h2>
+<h3>Thread et Matter sont-ils la même chose ?</h3>
+<p>Non. Thread est un réseau de communication IP basse consommation. Matter est un protocole applicatif qui peut fonctionner sur Thread, Wi-Fi ou Ethernet.</p>
+<h3>Matter fonctionne-t-il obligatoirement avec Thread ?</h3>
+<p>Non. Un appareil Matter peut utiliser Thread, mais également Wi-Fi ou Ethernet.</p>
+<h3>Un appareil Thread est-il forcément Matter ?</h3>
+<p>Non. Thread peut transporter d’autres protocoles applicatifs, notamment Apple HomeKit.</p>
+<h3>Un Thread Border Router est-il une box domotique ?</h3>
+<p>Pas nécessairement. C’est une fonction réseau qui relie le réseau Thread au réseau IP. Elle peut être intégrée dans un hub, une enceinte, une Apple TV ou un autre équipement.</p>
+<h3>Faut-il un Border Router pour Matter over Thread ?</h3>
+<p>Oui, pour permettre à l’appareil Thread de communiquer avec les contrôleurs situés sur le réseau IP de la maison.</p>
+<h3>Home Assistant peut-il utiliser un Border Router d’une autre marque ?</h3>
+<p>Oui. Home Assistant peut utiliser des Border Routers tiers compatibles. Il n’a pas besoin d’être lui-même le Border Router pour contrôler un appareil Matter over Thread.</p>
+<h3>Home Assistant Green possède-t-il Thread intégré ?</h3>
+<p>Le Green n’intègre pas directement une radio Thread. Il peut utiliser un Border Router tiers, comme dans notre installation, ou être complété par un adaptateur radio compatible.</p>
+<h3>Thread remplace-t-il Zigbee ?</h3>
+<p>Non. Les deux technologies peuvent parfaitement cohabiter. Remplacer un réseau Zigbee stable uniquement pour passer à Thread n’apporte pas forcément de bénéfice concret.</p>
+<h2 id="en-resume">En résumé</h2>
+<p>Thread est un <strong>réseau maillé IP basse consommation</strong> conçu pour les objets connectés.</p>
+<p>Matter est un <strong>protocole de contrôle</strong> qui peut utiliser ce réseau.</p>
+<p>Pour un appareil Matter over Thread, il faut donc distinguer :</p>
+<p><strong>l’appareil → le réseau Thread → le Border Router → le réseau IP → le contrôleur Matter.</strong></p>
+<p>Notre propre installation avec une serrure Aqara U200, un Aqara Hub M3 et Home Assistant montre bien cette séparation des rôles : le M3 fournit l’accès au réseau Thread, tandis que Home Assistant contrôle la serrure via Matter.</p>
+<p>Thread est donc une technologie très intéressante pour construire une installation évolutive. Mais comme toujours en domotique, le meilleur choix n’est pas forcément de remplacer ce qui fonctionne déjà.</p>
+<p><strong>Comprendre les rôles avant d’acheter reste plus utile que collectionner les logos sur les boîtes.</strong></p>
+<div class="field-note">
+<strong>Sources techniques principales</strong>
+<ul>
+<li><a href="https://threadgroup.org/BUILT-FOR-IOT/Smart-Home" rel="noopener" target="_blank">Thread Group — Thread in Homes</a></li>
+<li><a href="https://www.home-assistant.io/connectivity/thread/" rel="noopener" target="_blank">Home Assistant — Thread</a></li>
+<li><a href="https://www.home-assistant.io/integrations/thread/" rel="noopener" target="_blank">Home Assistant — intégration Thread</a></li>
+<li><a href="https://eu.aqara.com/products/aqara-smart-lock-u200" rel="noopener" target="_blank">Aqara — Smart Lock U200</a></li>
+<li><a href="https://www.aqara.com/wp-content/uploads/2024/05/M3-User-Manual-1.pdf" rel="noopener" target="_blank">Aqara — Hub M3, rôle de Thread Border Router</a></li>
+</ul>
+</div>
+</article>
+<div class="next-links">
+<a class="next-card" href="article-2.html">
+<span>Comparer</span>
+<strong>Zigbee, Z-Wave, Matter, Thread et Wi-Fi →</strong>
+</a>
+<a class="next-card" href="protocole-zigbee.html">
+<span>Autre réseau maillé</span>
+<strong>Comprendre le protocole Zigbee →</strong>
+</a>
+</div>
+</div>
+<aside aria-label="Repères de lecture" class="sidebar">
+<section class="side-card toc-card">
+<button aria-controls="article-toc" aria-expanded="true" class="toc-toggle" type="button">
+<span><span class="side-kicker">Sommaire</span><strong>Dans ce guide</strong></span>
+<span aria-hidden="true" class="toc-chevron"></span>
+</button>
+<nav aria-label="Sommaire de l’article" class="toc-nav" id="article-toc">
+<ol>
+<li><a href="#1-thread-en-30-secondes">Thread en 30 secondes</a></li>
+<li><a href="#2-protocole-domotique">Est-ce un protocole domotique ?</a></li>
+<li><a href="#3-reseau-thread">Le réseau Thread</a></li>
+<li><a href="#4-matter-thread">Matter et Thread</a></li>
+<li><a href="#5-thread-pas-toujours-matter">Thread ≠ forcément Matter</a></li>
+<li><a href="#6-border-router">Thread Border Router</a></li>
+<li><a href="#7-box-hub">Faut-il une box ?</a></li>
+<li><a href="#8-thread-zigbee-wifi">Thread, Zigbee et Wi-Fi</a></li>
+<li><a href="#9-home-assistant">Thread dans Home Assistant</a></li>
+<li><a href="#10-retour-u200">Notre Aqara U200</a></li>
+<li><a href="#11-plusieurs-reseaux">Plusieurs réseaux Thread</a></li>
+<li><a href="#12-plusieurs-border-routers">Plusieurs Border Routers</a></li>
+<li><a href="#13-sans-internet">Sans Internet ?</a></li>
+<li><a href="#14-avant-achat">Avant d’acheter</a></li>
+<li><a href="#15-bon-choix">Thread : bon choix ?</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#en-resume">En résumé</a></li>
+</ol>
+</nav>
+</section>
+<section class="side-card takeaway-card">
+<span class="side-kicker">À retenir</span>
+<h2>Thread ≠ Matter</h2>
+<p>Thread transporte les données. Matter définit comment les appareils se comprennent.</p>
+<a class="btn btn-primary" href="article-2.html" style="margin-top:.8rem;width:100%">Comparer les protocoles</a>
+</section>
+</aside>
+</div></div>
+</main>
+<footer>
+<p>© 2026 DomoRepère. Édité par Yohann DESCAMPS. Tous droits réservés.</p>
+<p style="margin-top:.45rem"><a href="index.html#contact">Contact</a> — <a href="mentions-legales.html">Mentions légales</a> — <a href="politique-de-confidentialite.html">Politique de confidentialité</a></p>
+<div class="footer-tagline">Comprendre • Choisir • Installer • Automatiser • Entretenir</div>
+</footer>
+<script defer="" src="assets/js/article-layout-v2.js"></script>
+</body>
+</html>

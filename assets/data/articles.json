@@ -1,6 +1,27 @@
 {
   "articles": [
     {
+      "title": "Thread en domotique : comment fonctionne ce protocole et quel est son lien avec Matter ?",
+      "url": "protocole-thread.html",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "category": "Thread",
+      "summary": "Comprendre le réseau Thread, Matter over Thread, le rôle du Border Router et les points à vérifier avant d’acheter.",
+      "keywords": [
+        "Thread",
+        "Matter",
+        "Thread Border Router",
+        "protocole domotique",
+        "Home Assistant",
+        "Aqara U200"
+      ],
+      "related": [
+        "article-2.html",
+        "protocole-zigbee.html",
+        "box-domotique.html"
+      ]
+    },
+    {
       "title": "Fil pilote et domotique : comment connecter ses radiateurs électriques sans les remplacer ?",
       "url": "fil-pilote-domotique.html",
       "datePublished": "2026-11-11",
