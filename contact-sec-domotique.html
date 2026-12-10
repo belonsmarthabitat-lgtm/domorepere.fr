@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact sec en domotique : relais, impulsion et retour d’état — DomoRepère</title>
+<meta name="description" content="Contact sec en domotique : comprendre la différence avec une sortie alimentée, le relais libre de potentiel, l’impulsion et le retour d’état.">
+<link rel="canonical" href="https://domorepere.fr/contact-sec-domotique.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d665d">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="DomoRepère">
+<meta property="og:title" content="Contact sec en domotique : relais, impulsion et retour d’état — DomoRepère">
+<meta property="og:description" content="Comprendre contact sec, sortie alimentée, impulsion et retour d’état avant de connecter portail, garage, chaudière ou automatisme.">
+<meta property="og:url" content="https://domorepere.fr/contact-sec-domotique.html">
+<meta property="og:image" content="https://domorepere.fr/assets/brand/social-card.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact sec en domotique : relais, impulsion et retour d’état">
+<meta name="twitter:description" content="Relais libre de potentiel, NO/NC/COM, impulsion et retour d’état : comprendre ce qu’il faut avant de connecter un automatisme.">
+<meta name="twitter:image" content="https://domorepere.fr/assets/brand/social-card.png">
+
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="assets/js/site-preferences.js"></script>
+<link rel="stylesheet" href="assets/css/theme.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--color-text);background:var(--color-page);line-height:1.7}
+a{color:var(--brand-primary);text-decoration:none;transition:var(--motion-normal) var(--motion-easing)}
+a:hover{color:var(--brand-primary-hover)}
+img{max-width:100%;height:auto}
+
+.site-header{background:var(--color-header-bg);border-bottom:1px solid var(--color-border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.nav-container{max-width:1200px;margin:0 auto;padding:.85rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--color-text-strong);font-size:1.2rem;font-weight:800;white-space:nowrap}
+.logo img{height:48px;width:auto;display:block}
+.logo strong{color:var(--brand-primary)}
+nav ul{display:flex;list-style:none;gap:1.55rem;align-items:center}
+nav a{color:var(--color-text-strong);font-weight:650;font-size:.92rem}
+nav a:hover,nav a.active{color:var(--brand-primary)}
+
+.article-hero{background:linear-gradient(132deg,var(--color-hero-start) 0%,var(--color-hero-mid) 48%,var(--color-hero-end) 120%);color:var(--color-text-inverse);padding:4.6rem 1.5rem 3.6rem;position:relative;overflow:hidden}
+.article-hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(201,170,114,.28);right:-160px;top:-210px}
+.article-hero-inner{max-width:920px;margin:0 auto;position:relative;z-index:1}
+.breadcrumb{font-size:.86rem;color:#c6d2d1;margin-bottom:1.1rem}
+.breadcrumb a{color:#e6cf9f}
+.eyebrow{color:#e5c995;font-size:.78rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;margin-bottom:.75rem}
+h1{font-size:clamp(2.05rem,5vw,3.45rem);line-height:1.08;letter-spacing:-.035em;max-width:900px}
+.lead{margin-top:1rem;max-width:780px;color:#d3dddd;font-size:1.06rem}
+.meta{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin-top:1.35rem;color:#c5d1cf;font-size:.88rem}
+
+.page-wrap{max-width:1100px;margin:0 auto;padding:2.6rem 1.5rem 4rem}
+.content-grid{display:grid;grid-template-columns:minmax(0,760px) 250px;gap:2rem;align-items:start}
+.article-shell{min-width:0}
+.article-body{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-card);padding:2.2rem}
+.article-body>p:first-child{font-size:1.06rem;color:var(--color-text-strong)}
+.article-body h2{color:var(--color-text-strong);font-size:1.55rem;line-height:1.25;margin:2.3rem 0 .85rem;padding-top:.2rem;scroll-margin-top:105px}
+.article-body h2:first-of-type{margin-top:1.6rem}
+.article-body h3{color:var(--color-text-strong);font-size:1.15rem;line-height:1.35;margin:1.6rem 0 .55rem;scroll-margin-top:105px}
+.article-body p{margin-bottom:1.1rem}
+.article-body ul,.article-body ol{margin:0 0 1.4rem 1.25rem}
+.article-body li{margin-bottom:.55rem;padding-left:.15rem}
+
+.highlight-box,.highlight,.callout{background:var(--color-surface-soft)!important;border:1px solid #cfe7e1!important;border-left:5px solid var(--brand-primary)!important;border-radius:12px!important;padding:1.15rem 1.2rem!important;margin:1.5rem 0!important;color:var(--color-text)!important}
+.affiliate-box{background:var(--color-surface-accent)!important;border:1px solid #ead7b4!important;border-left:5px solid var(--brand-accent)!important;border-radius:12px!important;padding:1.2rem!important;margin:1.5rem 0!important}
+.affiliate-box-title{color:#725b34!important;font-weight:800!important;margin-bottom:.4rem!important}
+.field-note{background:#fbfcfc;border:1px dashed var(--color-border-strong);border-radius:12px;padding:1.05rem 1.15rem;margin:1.5rem 0}
+.field-note strong{color:var(--brand-primary)}
+.question-box{background:var(--color-surface-inverse);color:#edf3f2;border-radius:14px;padding:1.35rem;margin:1.7rem 0}
+.question-box strong{color:#efd59f}
+.question-box p:last-child{margin-bottom:0}
+
+.checklist{background:var(--color-page);border:1px solid var(--color-border);border-radius:12px;padding:1.2rem;margin-top:1rem}
+.checklist-item{display:flex;gap:.75rem;margin-bottom:1rem}
+.checklist-item:last-child{margin-bottom:0}
+
+.comparison-table-wrapper{overflow-x:auto;margin:1.6rem 0}
+.comparison-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.comparison-table th,.comparison-table td{padding:.75rem .85rem;border:1px solid var(--color-border);text-align:left;vertical-align:top}
+.comparison-table th{background:var(--color-surface-soft);color:var(--color-text-strong)}
+
+.article-figure{margin:1.8rem 0}
+.article-figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--color-border);box-shadow:var(--shadow-card)}
+.article-figure figcaption{font-size:.82rem;color:var(--color-text-muted);margin-top:.55rem;line-height:1.45}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.78rem 1rem;border-radius:10px;font-size:.91rem;font-weight:750}
+.btn-primary{background:var(--brand-primary);color:var(--color-text-inverse)}
+.btn-primary:hover{background:var(--brand-primary-hover);color:var(--color-text-inverse)}
+.btn-affiliate{background:var(--brand-accent);color:var(--color-on-accent)}
+.btn-affiliate:hover{background:#b9975c;color:var(--color-on-accent)}
+
+.next-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.3rem}
+.next-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:14px;padding:1.1rem;box-shadow:var(--shadow-card)}
+.next-card span{display:block;color:var(--brand-primary);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.next-card strong{color:var(--color-text-strong);line-height:1.35}
+
+.sidebar{position:sticky;top:88px}
+.side-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.15rem;box-shadow:var(--shadow-card);margin-bottom:1rem}
+.side-card h2{font-size:1rem;color:var(--color-text-strong);margin-bottom:.65rem}
+.side-card ul{list-style:none}
+.side-card li+li{margin-top:.55rem}
+.side-card a{font-size:.88rem;line-height:1.35}
+.side-card p{font-size:.88rem;color:var(--color-text-muted)}
+
+footer{background:var(--color-footer-bg);color:var(--color-text-inverse-muted);padding:2.4rem 1.5rem;text-align:center;font-size:.875rem;border-top:4px solid var(--brand-accent)}
+footer a{color:#e2ebe9}
+.footer-tagline{color:#dfc596;font-weight:650;margin-top:.65rem}
+
+@media(max-width:900px){
+  .content-grid{grid-template-columns:1fr}
+  .sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .side-card{margin:0}
+}
+@media(max-width:720px){
+  .nav-container{flex-direction:column;gap:.7rem;padding:.7rem 1rem}
+  nav ul{flex-wrap:wrap;justify-content:center;gap:.55rem 1rem}
+  .article-hero{padding:3.6rem 1rem 3rem}
+  .page-wrap{padding:2rem 1rem 3rem}
+  .article-body{padding:1.35rem}
+  .sidebar,.next-links{grid-template-columns:1fr}
+}
+
+.skip-link{position:fixed;left:1rem;top:.75rem;z-index:9999;padding:.7rem 1rem;border-radius:10px;background:var(--brand-primary);color:var(--color-text-inverse);font-weight:800;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0);color:var(--color-text-inverse);outline:3px solid var(--brand-accent);outline-offset:3px}
+main:focus{outline:none}
+</style>
+
+<link rel="stylesheet" href="assets/css/article-layout-v2.css">
+<link rel="stylesheet" href="assets/css/sidebar-v2.css">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Article",
+  "headline":"Contact sec en domotique : à quoi sert-il et quelle différence avec un relais classique ?",
+  "description":"Guide pratique pour comprendre le contact sec, la différence avec une sortie alimentée, le fonctionnement impulsionnel et le retour d’état en domotique.",
+  "inLanguage":"fr-FR",
+  "mainEntityOfPage":"https://domorepere.fr/contact-sec-domotique.html",
+  "datePublished":"2026-12-10",
+  "dateModified":"2026-12-10",
+  "author":{"@type":"Person","name":"Yohann DESCAMPS"},
+  "publisher":{"@type":"Organization","name":"DomoRepère","url":"https://domorepere.fr/"}
+}
+</script>
+</head>
+<body class="page-article article-classic">
+
+<a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="assets/brand/logo.png" alt="Logo DomoRepère">
+      <span>Domo<strong>Repère</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#quiz">Guide interactif</a></li>
+        <li><a class="active" href="articles.html">Guides &amp; articles</a></li>
+        <li><a href="mon-installation.html">Le Lab</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="contenu-principal" tabindex="-1">
+<section class="article-hero">
+  <div class="article-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Accueil</a> › <a href="articles.html">Guides</a> › Électricité &amp; automatismes</div>
+    <div class="eyebrow">Relais • contact sec • retour d’état</div>
+    <h1>Contact sec en domotique : à quoi sert-il et quelle différence avec un relais classique ?</h1>
+    <p class="lead">Portail, garage, chaudière, gâche ou interphone : avant de raccorder un relais, il faut savoir si l’équipement attend une tension, un simple contact ou une impulsion. Et commander n’est pas encore connaître l’état réel.</p>
+    <div class="meta"><span>⏱️ 14 min</span><span>🗓️ Publié le 10 décembre 2026</span><span>📚 Électricité &amp; automatismes</span></div>
+  </div>
+</section>
+
+<div class="page-wrap"><div class="content-grid"><div class="article-shell">
+<article class="article-body">
+<p>Portail, porte de garage, chaudière, gâche électrique, interphone… Dès qu’on veut connecter un équipement qui n’est pas simplement une lampe ou une prise 230 V, on finit souvent par rencontrer une expression un peu mystérieuse : <strong>« il faut un contact sec »</strong>.</p>
+
+<p>Est-ce simplement un relais ? Est-ce qu’il envoie du courant ? Pourquoi parle-t-on de « libre de potentiel » ? Quelle différence avec une sortie classique d’un micromodule ? Et pourquoi un relais capable d’ouvrir un portail ne sait-il pas forcément si le portail est réellement ouvert ?</p>
+
+<p>Pour comprendre tout ça, il faut séparer quatre notions : <strong>la commande, la tension commutée, la durée de la commande et le retour d’état.</strong></p>
+
+<div class="highlight-box"><strong>Le point clé :</strong> un contact sec est avant tout un interrupteur commandé électriquement qui n’impose pas sa propre tension au circuit qu’il commande. Le module peut être alimenté en 230 V, en 12 V ou en 24 V tout en proposant une sortie indépendante de cette alimentation.</div>
+
+<h2 id="1-contact-sec">1. Qu’est-ce qu’un contact sec ?</h2>
+<p>Un contact sec est également appelé <strong>contact libre de potentiel</strong>. Imagine simplement un interrupteur mural : lorsqu’il est ouvert, les deux fils ne sont pas reliés ; lorsqu’on appuie dessus, ils sont mis en contact.</p>
+<p>Un relais à contact sec fait la même chose, sauf que ce n’est plus ton doigt qui actionne l’interrupteur : c’est le module domotique. Le relais se contente d’ouvrir ou fermer un circuit externe.</p>
+
+<h3>Un contact sec ne veut pas dire « sans électricité »</h3>
+<p>Le module domotique a évidemment besoin d’une alimentation pour fonctionner. Par exemple, un relais connecté peut être alimenté en 230 V tandis que sa sortie relais reste électriquement indépendante de cette alimentation.</p>
+<p>On peut donc avoir simultanément <strong>un module alimenté en 230 V</strong> et <strong>un contact qui ne fait que relier deux bornes d’une entrée basse tension</strong>.</p>
+
+<h2 id="2-sortie-alimentee">2. Contact sec et sortie alimentée : ce n’est pas la même chose</h2>
+
+<h3>Une sortie alimentée</h3>
+<p>Sur un module classique destiné à l’éclairage, lorsque tu demandes ON, la sortie peut envoyer la phase vers la charge. Le module commute alors une tension provenant de son propre circuit d’alimentation.</p>
+
+<h3>Un contact sec</h3>
+<p>Avec un contact sec, les bornes du relais sont indépendantes. Quand le relais s’active, elles sont simplement reliées entre elles. Aucune tension n’est injectée automatiquement par le module.</p>
+
+<div class="question-box"><p><strong>Exemple :</strong> une motorisation de portail peut posséder deux bornes prévues pour un bouton-poussoir. La carte attend seulement que ces deux bornes soient reliées brièvement. Un contact sec reproduit ce geste. Une sortie qui injecte du 230 V n’est pas équivalente.</p></div>
+
+<p><strong>Ne jamais considérer une entrée de commande comme une entrée 230 V sans l’avoir vérifié dans la documentation du constructeur.</strong> Pour les précautions générales avant intervention, consulte aussi notre guide <a href="securite-electrique.html"><strong>Sécurité électrique en domotique</strong></a>.</p>
+
+<h2 id="3-relais-alimente">3. Un relais peut être alimenté en 230 V et avoir un contact sec</h2>
+<p>C’est un piège fréquent : « ce module fonctionne en 230 V, donc son relais envoie du 230 V ». Pas nécessairement.</p>
+<p>Des modules comme certains relais Shelly sont alimentés par leur propre circuit tout en proposant un relais libre de potentiel. La bonne question n’est donc pas seulement <strong>« quelle est l’alimentation du module ? »</strong>, mais aussi <strong>« quelle est la nature de sa sortie ? »</strong>.</p>
+
+<h2 id="4-com-no-nc">4. COM, NO et NC : comprendre les trois bornes d’un relais</h2>
+<h3>COM : commun</h3><p>C’est le point commun du relais.</p>
+<h3>NO : Normally Open</h3><p>Au repos, COM et NO ne sont pas reliés. Lorsque le relais s’active, ils sont mis en contact. C’est la configuration la plus fréquente pour simuler un bouton-poussoir.</p>
+<h3>NC : Normally Closed</h3><p>Au repos, COM et NC sont reliés. Lorsque le relais s’active, le contact s’ouvre.</p>
+<p>Le mot « normalement » décrit simplement l’état du relais <strong>au repos</strong>. Le choix NO ou NC dépend de ce que demande l’équipement.</p>
+
+<h2 id="5-impulsion-maintien">5. Contact maintenu ou impulsion : autre distinction essentielle</h2>
+<p>Posséder un contact sec ne suffit pas toujours. Encore faut-il savoir combien de temps il doit rester fermé.</p>
+
+<h3>Contact maintenu</h3>
+<p>Le relais reste fermé tant que la commande est active : ON = contact fermé, OFF = contact ouvert. Certaines entrées thermostat ou commandes techniques peuvent fonctionner ainsi.</p>
+
+<h3>Contact impulsionnel</h3>
+<p>Le relais se ferme pendant une courte durée puis se rouvre automatiquement. Cela reproduit le comportement d’un bouton-poussoir et convient souvent aux portes de garage, portails, gâches et certaines commandes d’interphone.</p>
+<p>Le module NodOn SIN-4-1-21 propose par exemple un fonctionnement impulsionnel configurable pour ce type d’usage.</p>
+
+<h2 id="6-garage">6. Exemple : connecter une porte de garage</h2>
+<p>Une motorisation possède souvent une entrée prévue pour un bouton-poussoir mural. Lorsque tu appuies, les deux bornes sont brièvement reliées et la carte électronique déclenche son cycle.</p>
+<p>Un relais domotique en mode impulsionnel peut donc reproduire exactement cette commande. <strong>Le relais ne pilote pas directement le moteur : il simule le bouton.</strong></p>
+
+<h2 id="7-commande-etat">7. Commander ne signifie pas connaître l’état</h2>
+<p>Supposons que Home Assistant envoie une impulsion au relais de la porte de garage. Home Assistant sait alors une chose avec certitude : <strong>« j’ai envoyé une impulsion »</strong>.</p>
+<p>Il ne sait pas nécessairement si la porte est maintenant ouverte. Elle pouvait déjà être ouverte, être en mouvement, rencontrer un obstacle, avoir été commandée par une télécommande ou ne pas avoir exécuté l’ordre.</p>
+
+<div class="highlight-box"><strong>À retenir :</strong> l’état du relais et l’état de l’équipement commandé sont deux informations différentes.</div>
+
+<h2 id="8-retour-etat">8. Le retour d’état : l’autre moitié d’une bonne intégration</h2>
+<p>Pour réellement connaître l’état de l’équipement, il faut une information supplémentaire : le <strong>retour d’état</strong>.</p>
+<p>Pour une porte de garage, cela peut être un contact magnétique, un fin de course, une sortie de la motorisation ou un capteur d’ouverture indépendant.</p>
+<p>On obtient alors deux chemins distincts : <strong>le relais envoie la commande</strong> et <strong>le capteur indique l’état réel</strong>.</p>
+
+<h2 id="9-relais-on">9. Relais ON ne veut pas dire « équipement ON »</h2>
+<p>Sur un éclairage commandé directement par un relais, on peut souvent faire l’approximation « relais fermé = lumière alimentée ».</p>
+<p>Sur une commande impulsionnelle, c’est faux. Un relais activé pendant 500 ms ne signifie pas que la porte est « ouverte pendant 500 ms ». Le relais agit seulement comme un bouton virtuel ; la motorisation décide ensuite de son propre cycle.</p>
+
+<h2 id="10-home-assistant">10. Contact sec et Home Assistant</h2>
+<p>Home Assistant permet justement de séparer proprement la <strong>commande</strong>, le <strong>retour d’état</strong> et l’objet logique présenté à l’utilisateur.</p>
+<p>Une installation peut posséder un <code>switch</code> qui déclenche le relais et un <code>binary_sensor</code> qui indique si la porte est ouverte ou fermée. Les deux peuvent ensuite être regroupés dans une entité de type <code>cover</code>.</p>
+<p>L’utilisateur voit alors simplement « Garage ouvert » ou « Garage fermé », avec une commande adaptée, au lieu de confondre l’état du relais avec celui de la porte.</p>
+
+<h2 id="11-chaine-complete">11. Exemple de chaîne complète</h2>
+<div class="comparison-table-wrapper"><table class="comparison-table"><thead><tr><th>Commande</th><th>Retour d’état</th></tr></thead><tbody>
+<tr><td>Home Assistant → module relais → contact sec impulsionnel → entrée bouton de la motorisation</td><td>Porte → contact magnétique ou fin de course → capteur → Home Assistant</td></tr>
+</tbody></table></div>
+<p>Les deux chemins se rejoignent dans l’interface. Home Assistant peut donc envoyer une commande tout en connaissant réellement l’état de la porte.</p>
+
+<h2 id="12-automatisations">12. Pourquoi le retour d’état devient important dans les automatisations</h2>
+<p>Imagine une automatisation : « à 23 h, fermer automatiquement le garage ».</p>
+<p>Sans retour d’état, Home Assistant peut seulement envoyer une impulsion. Si la porte utilise le même bouton pour ouvrir et fermer, une impulsion envoyée alors qu’elle est déjà fermée peut produire exactement l’inverse du résultat attendu.</p>
+<p>Avec un retour d’état, la logique devient : <strong>si la porte est ouverte → envoyer la commande ; si elle est fermée → ne rien faire.</strong></p>
+
+<h2 id="13-cas-usage">13. Autres cas d’usage du contact sec</h2>
+<h3>Portail</h3><p>Même principe : une impulsion peut simuler le bouton d’ouverture de la carte électronique.</p>
+<h3>Gâche électrique</h3><p>Selon l’équipement et son alimentation, un contact peut déclencher une commande prévue par le constructeur.</p>
+<h3>Interphone</h3><p>Certains interphones possèdent une entrée ou une commande accessible via contact.</p>
+<h3>Chaudière</h3><p>De nombreux systèmes de chauffage possèdent une entrée thermostat prévue pour recevoir un contact. Mais « entrée thermostat » ne signifie pas automatiquement « contact sec universel » : certaines chaudières utilisent des bus numériques ou protocoles propriétaires.</p>
+<h3>Alarme</h3><p>Les contacts NO/NC sont également omniprésents dans les systèmes d’alarme.</p>
+<h3>Contacteur de puissance</h3><p>Un petit relais domotique peut parfois commander la bobine d’un contacteur adapté, qui assurera lui-même la commutation de la charge principale.</p>
+
+<h2 id="14-puissance">14. Contact sec ne veut pas dire puissance illimitée</h2>
+<p>Chaque relais possède une tension maximale, un courant maximal et parfois des limites différentes en alternatif et en continu. Une charge résistive, un moteur et un transformateur ne sollicitent pas le contact de la même manière.</p>
+<p>Les chiffres de la fiche produit ne remplacent jamais la documentation du fabricant. Et lorsqu’il s’agit de 230 V, si le raccordement ou le dimensionnement n’est pas parfaitement clair, on s’arrête.</p>
+
+<h2 id="15-choisir-module">15. Comment choisir un module à contact sec ?</h2>
+<ol>
+<li><strong>Vérifier que la sortie est réellement libre de potentiel.</strong> Cherche « contact sec », « dry contact », « potential-free » ou « libre de potentiel ».</li>
+<li><strong>Vérifier l’alimentation du module.</strong> 230 V AC, 12 V DC, 24 V DC… cette alimentation reste distincte de la sortie.</li>
+<li><strong>Vérifier NO et éventuellement NC.</strong></li>
+<li><strong>Vérifier le mode impulsionnel.</strong> Pour portail ou garage, une durée locale configurable est particulièrement utile.</li>
+<li><strong>Vérifier le comportement après coupure de courant.</strong></li>
+<li><strong>Vérifier la présence d’une entrée locale.</strong> Pour conserver un poussoir ou une commande manuelle.</li>
+<li><strong>Prévoir le retour d’état.</strong> Via le module ou un capteur séparé.</li>
+<li><strong>Choisir ensuite le protocole.</strong> Zigbee, Wi-Fi, Z-Wave, Matter… après la compatibilité électrique et fonctionnelle.</li>
+</ol>
+<p>Pour le choix général du réseau, consulte notre <a href="article-2.html"><strong>comparatif des protocoles domotiques</strong></a> et, si tu pars sur Zigbee, notre <a href="protocole-zigbee.html"><strong>guide Zigbee</strong></a>.</p>
+
+<h2 id="16-vocabulaire">16. Contact sec, relais, contacteur : ne mélangeons pas tout</h2>
+<h3>Relais</h3><p>C’est le dispositif de commutation commandé électriquement ou électroniquement. Il peut disposer d’un contact sec.</p>
+<h3>Contact sec</h3><p>C’est une caractéristique de la sortie : elle est indépendante électriquement de l’alimentation du module.</p>
+<h3>Contacteur</h3><p>C’est un appareil de commutation prévu pour des usages et charges adaptés, souvent plus importants. Un micromodule peut commander sa bobine au lieu de commuter la charge principale.</p>
+<h3>Impulsion</h3><p>Ce n’est ni un relais ni un type de tension : c’est simplement une durée de commande.</p>
+
+<h2 id="17-erreurs">17. Les erreurs les plus fréquentes</h2>
+<ul>
+<li><strong>Confondre alimentation et sortie.</strong></li>
+<li><strong>Injecter une tension sur une entrée qui attend seulement un contact.</strong></li>
+<li><strong>Utiliser un contact maintenu à la place d’une impulsion.</strong></li>
+<li><strong>Utiliser l’état du relais comme retour d’état de l’équipement.</strong></li>
+<li><strong>Automatiser une commande unique ouverture/fermeture sans connaître la position réelle.</strong></li>
+</ul>
+<p>Si tu dois intervenir derrière un appareillage ou ajouter un micromodule, notre guide <a href="article-3.html"><strong>Volets, interrupteurs et fil neutre</strong></a> rappelle aussi les contraintes de pose.</p>
+
+<h2 id="18-bon-raisonnement">18. Le bon raisonnement avant de connecter un équipement</h2>
+<p>Avant de chercher un module Zigbee, Wi-Fi ou Matter, commence par la documentation de l’équipement et cherche quatre réponses :</p>
+<ol>
+<li><strong>Quelle commande attend-il ?</strong> Tension, contact sec, bus numérique ou autre signal ?</li>
+<li><strong>La commande doit-elle être maintenue ou impulsionnelle ?</strong></li>
+<li><strong>L’équipement fournit-il un retour d’état ?</strong></li>
+<li><strong>Quel relais est compatible électriquement ?</strong></li>
+</ol>
+<div class="question-box"><p><strong>La méthode DomoRepère :</strong> on choisit le module après avoir compris l’équipement, pas l’inverse.</p></div>
+
+<h2 id="19-tableau">19. Quel montage choisir selon le besoin ?</h2>
+<div class="comparison-table-wrapper"><table class="comparison-table"><thead><tr><th>Besoin</th><th>Commande</th><th>Retour d’état</th></tr></thead><tbody>
+<tr><td>Petite charge prévue pour être commutée</td><td>Sortie alimentée ou relais adapté</td><td>Souvent déduit du relais</td></tr>
+<tr><td>Simuler un bouton de portail</td><td>Contact sec impulsionnel</td><td>Capteur conseillé</td></tr>
+<tr><td>Commander une porte de garage</td><td>Contact sec impulsionnel</td><td>Très recommandé</td></tr>
+<tr><td>Entrée thermostat compatible</td><td>Contact sec maintenu selon notice</td><td>Dépend du système</td></tr>
+<tr><td>Déclencher une gâche</td><td>Selon documentation, souvent impulsion</td><td>Selon besoin</td></tr>
+<tr><td>Commander une forte charge</td><td>Relais vers contacteur adapté</td><td>Selon installation</td></tr>
+</tbody></table></div>
+
+<h2 id="faq">Questions fréquentes</h2>
+<h3>Qu’est-ce qu’un contact sec en domotique ?</h3>
+<p>C’est un contact de relais électriquement indépendant de l’alimentation du module. Il agit comme un interrupteur qui ouvre ou ferme un circuit externe sans lui imposer sa propre tension.</p>
+<h3>Contact sec et libre de potentiel, est-ce la même chose ?</h3>
+<p>Dans le contexte courant de la domotique, oui. Les expressions « contact sec », « dry contact » et « contact libre de potentiel » désignent généralement la même caractéristique.</p>
+<h3>Quelle différence entre un relais et un contact sec ?</h3>
+<p>Le relais est le dispositif de commutation. Le contact sec décrit la nature de ses contacts : ils sont isolés de l’alimentation du module et commutent un circuit externe.</p>
+<h3>Un contact sec envoie-t-il du 230 V ?</h3>
+<p>Pas par lui-même. Il ouvre ou ferme le circuit raccordé à ses bornes. La tension éventuellement présente dépend de l’installation externe et doit rester dans les caractéristiques prévues par le relais.</p>
+<h3>Quelle différence entre contact sec et impulsion ?</h3>
+<p>Le contact sec décrit la nature électrique de la sortie. L’impulsion décrit sa durée : le contact se ferme pendant un court instant puis se rouvre.</p>
+<h3>Comment connaître l’état réel d’un portail après une impulsion ?</h3>
+<p>Il faut un retour d’état : fin de course exploitable, contact magnétique, capteur d’ouverture ou information fournie par la motorisation.</p>
+<h3>Peut-on utiliser un contact sec avec Home Assistant ?</h3>
+<p>Oui. Un relais peut fournir la commande tandis qu’un capteur fournit l’état réel. Home Assistant peut réunir les deux dans une entité adaptée, par exemple un <code>cover</code>.</p>
+<h3>NO, NC et COM : lequel faut-il utiliser ?</h3>
+<p>Pour simuler un bouton-poussoir normalement ouvert, on utilise généralement COM et NO. Mais seule la documentation de l’équipement permet de le confirmer.</p>
+<h3>Peut-on piloter un contacteur de puissance avec un relais domotique ?</h3>
+<p>Oui dans certaines architectures, si la tension et le courant de la bobine sont compatibles et si l’installation est correctement dimensionnée.</p>
+
+<h2 id="en-resume">En résumé</h2>
+<p>Un contact sec n’est ni un protocole domotique ni une mystérieuse sortie « sans courant ». C’est simplement un <strong>contact de relais indépendant de l’alimentation du module</strong>.</p>
+<p>Il permet notamment de reproduire un bouton, une entrée thermostat ou une entrée de commande sans injecter automatiquement la tension d’alimentation du module.</p>
+<p>Mais il faut ensuite distinguer deux autres notions : <strong>contact maintenu ou impulsionnel</strong>, et <strong>commande ou retour d’état</strong>.</p>
+<p>Un bon système domotique ne se contente donc pas d’envoyer une commande. Lorsque c’est utile, il doit aussi être capable de vérifier le résultat.</p>
+<p><strong>Commander est facile. Savoir ce qui s’est réellement passé, c’est ce qui rend l’automatisation fiable.</strong></p>
+
+<div class="field-note"><strong>Sources techniques principales</strong><ul>
+<li><a href="https://www.shelly.com/products/shelly-1-gen3" target="_blank" rel="noopener">Shelly — Shelly 1 Gen3, relais à contact sec</a></li>
+<li><a href="https://nodon.fr/" target="_blank" rel="noopener">NodOn — documentation modules relais et modes impulsionnels</a></li>
+<li><a href="https://www.home-assistant.io/integrations/template/" target="_blank" rel="noopener">Home Assistant — Template Cover et séparation commande / état</a></li>
+<li><a href="https://www.hager.com/fr" target="_blank" rel="noopener">Hager — documentation relais, contacts et retours d’état</a></li>
+</ul></div>
+</article>
+
+<div class="next-links">
+  <a class="next-card" href="securite-electrique.html"><span>Avant intervention</span><strong>Sécurité électrique en domotique →</strong></a>
+  <a class="next-card" href="article-3.html"><span>Micromodules</span><strong>Volets, interrupteurs et fil neutre →</strong></a>
+</div>
+
+</div>
+
+<aside class="sidebar" aria-label="Repères de lecture">
+  <section class="side-card toc-card">
+    <button class="toc-toggle" type="button" aria-expanded="true" aria-controls="article-toc">
+      <span><span class="side-kicker">Sommaire</span><strong>Dans ce guide</strong></span>
+      <span class="toc-chevron" aria-hidden="true"></span>
+    </button>
+    <nav class="toc-nav" id="article-toc" aria-label="Sommaire de l’article"><ol>
+<li><a href="#1-contact-sec">Qu’est-ce qu’un contact sec ?</a></li>
+<li><a href="#2-sortie-alimentee">Contact sec vs sortie alimentée</a></li>
+<li><a href="#3-relais-alimente">Relais alimenté et contact sec</a></li>
+<li><a href="#4-com-no-nc">COM, NO et NC</a></li>
+<li><a href="#5-impulsion-maintien">Maintien ou impulsion</a></li>
+<li><a href="#6-garage">Exemple porte de garage</a></li>
+<li><a href="#7-commande-etat">Commande ≠ état</a></li>
+<li><a href="#8-retour-etat">Le retour d’état</a></li>
+<li><a href="#9-relais-on">Relais ON ≠ équipement ON</a></li>
+<li><a href="#10-home-assistant">Home Assistant</a></li>
+<li><a href="#11-chaine-complete">Chaîne complète</a></li>
+<li><a href="#12-automatisations">Automatisations</a></li>
+<li><a href="#13-cas-usage">Autres cas d’usage</a></li>
+<li><a href="#14-puissance">Limites de puissance</a></li>
+<li><a href="#15-choisir-module">Choisir un module</a></li>
+<li><a href="#16-vocabulaire">Relais, contacteur, impulsion</a></li>
+<li><a href="#17-erreurs">Erreurs fréquentes</a></li>
+<li><a href="#18-bon-raisonnement">Le bon raisonnement</a></li>
+<li><a href="#19-tableau">Quel montage choisir ?</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#en-resume">En résumé</a></li>
+</ol></nav>
+  </section>
+
+  <section class="side-card takeaway-card">
+  <span class="side-kicker">À retenir</span>
+  <h2>Commande ≠ état</h2>
+  <p>Un relais peut envoyer l’ordre sans savoir ce que l’équipement a réellement fait. Le retour d’état complète l’automatisation.</p>
+  <a class="btn btn-primary" style="margin-top:.8rem;width:100%" href="securite-electrique.html">Voir les précautions</a>
+</section>
+</aside>
+
+</div></div>
+</main>
+
+<footer>
+  <p>© 2026 DomoRepère. Édité par Yohann DESCAMPS. Tous droits réservés.</p>
+  <p style="margin-top:.45rem"><a href="index.html#contact">Contact</a> — <a href="mentions-legales.html">Mentions légales</a> — <a href="politique-de-confidentialite.html">Politique de confidentialité</a></p>
+  <div class="footer-tagline">Comprendre • Choisir • Installer • Automatiser • Entretenir</div>
+</footer>
+
+<script src="assets/js/article-layout-v2.js" defer></script>
+<script src="assets/js/sidebar-v2.js" defer></script>
+</body>
+</html>
