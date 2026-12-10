@@ -1,6 +1,29 @@
 {
   "articles": [
     {
+      "title": "Contact sec en domotique : à quoi sert-il et quelle différence avec un relais classique ?",
+      "url": "contact-sec-domotique.html",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "category": "Relais & automatismes",
+      "summary": "Comprendre la différence entre contact sec, sortie alimentée, impulsion et retour d’état avant de connecter portail, garage, chaudière ou automatisme.",
+      "keywords": [
+        "contact sec domotique",
+        "relais domotique",
+        "contact libre de potentiel",
+        "relais impulsionnel",
+        "retour d'état",
+        "Home Assistant",
+        "portail",
+        "porte de garage"
+      ],
+      "related": [
+        "securite-electrique.html",
+        "article-3.html",
+        "article-2.html"
+      ]
+    },
+    {
       "title": "Thread en domotique : comment fonctionne ce protocole et quel est son lien avec Matter ?",
       "url": "protocole-thread.html",
       "datePublished": "2026-11-30",
