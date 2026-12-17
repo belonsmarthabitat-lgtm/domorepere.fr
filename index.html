@@ -46,6 +46,21 @@
     .hero p { max-width:760px; margin:0 auto 1.8rem; color:#d4dddd; font-size:1.08rem; }
     .hero-actions { display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; }
 
+    /* Habillage saisonnier — visible automatiquement du 1er décembre au 3 janvier. */
+    .seasonal-garland { position:absolute; z-index:2; top:14px; left:50%; transform:translateX(-50%); width:min(920px,88vw); height:42px; pointer-events:none; }
+    .seasonal-garland::before { content:""; position:absolute; left:0; right:0; top:10px; height:18px; border-top:2px solid rgba(229,201,149,.72); border-radius:50%; }
+    .seasonal-lights { position:absolute; inset:0; display:flex; justify-content:space-around; align-items:flex-start; padding:7px 3%; }
+    .seasonal-lights span { width:8px; height:12px; margin-top:7px; border-radius:55% 55% 65% 65%; background:#e5c995; box-shadow:0 0 11px rgba(229,201,149,.7); transform-origin:50% -7px; animation:seasonalGlow 2.8s ease-in-out infinite; }
+    .seasonal-lights span:nth-child(3n+2) { background:#f3eee1; box-shadow:0 0 11px rgba(243,238,225,.7); animation-delay:.6s; }
+    .seasonal-lights span:nth-child(3n) { background:#79a99d; box-shadow:0 0 11px rgba(121,169,157,.65); animation-delay:1.2s; }
+    .seasonal-note { display:inline-flex; align-items:center; gap:.5rem; margin:0 auto 1rem; padding:.48rem .8rem; border:1px solid rgba(229,201,149,.42); border-radius:999px; background:rgba(255,255,255,.07); color:#f0dfbb; font-size:.84rem; font-weight:700; letter-spacing:.01em; backdrop-filter:blur(4px); }
+    .seasonal-note span { color:#dce7e5; font-weight:600; }
+    body.seasonal-active .hero-mark { position:relative; }
+    body.seasonal-active .hero-mark::after { content:"✦"; position:absolute; top:-11px; right:-8px; color:#e5c995; font-size:1.25rem; text-shadow:0 0 12px rgba(229,201,149,.55); transform:rotate(9deg); }
+    @keyframes seasonalGlow { 0%,100% { opacity:.62; transform:rotate(-2deg) scale(.92); } 50% { opacity:1; transform:rotate(2deg) scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { .seasonal-lights span { animation:none; } }
+    @media(max-width:560px){ .seasonal-garland{top:8px;width:94vw}.seasonal-lights span:nth-child(even){display:none}.seasonal-note{font-size:.77rem;padding:.42rem .65rem} }
+
     .container { max-width:1200px; margin:0 auto; padding:4rem 1.5rem; }
     .section-head { margin-bottom:1.7rem; }
     .section-head.center { text-align:center; max-width:780px; margin-left:auto; margin-right:auto; }
@@ -251,6 +266,9 @@
 </header>
 <main id="main-content" tabindex="-1">
 <section class="hero">
+<div class="seasonal-garland" data-seasonal hidden aria-hidden="true">
+  <div class="seasonal-lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
 <figure class="hero-visual" aria-hidden="true">
 <img alt="" decoding="async" fetchpriority="high" height="900" src="assets/home/hero-domotique-maison.webp" width="1600"/>
 </figure>
@@ -258,6 +276,7 @@
 <div class="hero-copy">
 <div class="hero-mark"><img alt="" aria-hidden="true" decoding="async" height="145" src="assets/brand/logo.png" width="306"/></div>
 <div class="hero-eyebrow">Guides • diagnostic • retour terrain</div>
+<div class="seasonal-note" data-seasonal hidden>🎄 DomoRepère passe en mode fêtes <span>• maison connectée, ambiance allumée</span></div>
 <h1>La domotique expliquée <span>par le terrain.</span></h1>
 <p>Comprendre, choisir et installer une domotique simple, fiable et adaptée à votre logement grâce à des guides pratiques, des retours d'expérience et un assistant personnalisé.</p>
 <div class="hero-actions">
@@ -1046,6 +1065,17 @@
       document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});
     }
   </script>
+<script>
+  (function(){
+    const now = new Date();
+    const month = now.getMonth();
+    const day = now.getDate();
+    const active = month === 11 || (month === 0 && day <= 3);
+    if (!active) return;
+    document.body.classList.add('seasonal-active');
+    document.querySelectorAll('[data-seasonal]').forEach((el) => el.hidden = false);
+  })();
+</script>
 </body>
 </html>
 
