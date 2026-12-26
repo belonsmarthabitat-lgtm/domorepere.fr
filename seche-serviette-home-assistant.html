@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sèche-serviette avec Home Assistant et boost de 30 min | DomoRepère</title>
+<meta name="description" content="Chez moi, deux sèche-serviettes suivent des plannings distincts. Je montre comment Versatile Thermostat régule la chauffe et comment je lance un boost de 30 min.">
+<link rel="canonical" href="https://domorepere.fr/seche-serviette-home-assistant.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d665d">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="DomoRepère">
+<meta property="og:title" content="Sèche-serviette avec Home Assistant et boost de 30 min | DomoRepère">
+<meta property="og:description" content="Chez moi, deux sèche-serviettes suivent des plannings distincts. Je montre comment Versatile Thermostat régule la chauffe et comment je lance un boost de 30 min.">
+<meta property="og:url" content="https://domorepere.fr/seche-serviette-home-assistant.html">
+<meta property="og:image" content="https://domorepere.fr/assets/brand/social-card.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sèche-serviette avec Home Assistant et boost de 30 min | DomoRepère">
+<meta name="twitter:description" content="Chez moi, deux sèche-serviettes suivent des plannings distincts. Je montre comment Versatile Thermostat régule la chauffe et comment je lance un boost de 30 min.">
+<meta name="twitter:image" content="https://domorepere.fr/assets/brand/social-card.png">
+
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="assets/js/site-preferences.js"></script>
+<link rel="stylesheet" href="assets/css/theme.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--color-text);background:var(--color-page);line-height:1.7}
+a{color:var(--brand-primary);text-decoration:none;transition:var(--motion-normal) var(--motion-easing)}
+a:hover{color:var(--brand-primary-hover)}
+img{max-width:100%;height:auto}
+
+.site-header{background:var(--color-header-bg);border-bottom:1px solid var(--color-border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.nav-container{max-width:1200px;margin:0 auto;padding:.85rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--color-text-strong);font-size:1.2rem;font-weight:800;white-space:nowrap}
+.logo img{height:48px;width:auto;display:block}
+.logo strong{color:var(--brand-primary)}
+nav ul{display:flex;list-style:none;gap:1.55rem;align-items:center}
+nav a{color:var(--color-text-strong);font-weight:650;font-size:.92rem}
+nav a:hover,nav a.active{color:var(--brand-primary)}
+
+.article-hero{background:linear-gradient(132deg,var(--color-hero-start) 0%,var(--color-hero-mid) 48%,var(--color-hero-end) 120%);color:var(--color-text-inverse);padding:4.6rem 1.5rem 3.6rem;position:relative;overflow:hidden}
+.article-hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(201,170,114,.28);right:-160px;top:-210px}
+.article-hero-inner{max-width:920px;margin:0 auto;position:relative;z-index:1}
+.breadcrumb{font-size:.86rem;color:#c6d2d1;margin-bottom:1.1rem}
+.breadcrumb a{color:#e6cf9f}
+.eyebrow{color:#e5c995;font-size:.78rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;margin-bottom:.75rem}
+h1{font-size:clamp(2.05rem,5vw,3.45rem);line-height:1.08;letter-spacing:-.035em;max-width:900px}
+.lead{margin-top:1rem;max-width:780px;color:#d3dddd;font-size:1.06rem}
+.meta{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin-top:1.35rem;color:#c5d1cf;font-size:.88rem}
+
+.page-wrap{max-width:1100px;margin:0 auto;padding:2.6rem 1.5rem 4rem}
+.content-grid{display:grid;grid-template-columns:minmax(0,760px) 250px;gap:2rem;align-items:start}
+.article-shell{min-width:0}
+.article-body{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-card);padding:2.2rem}
+.article-body>p:first-child{font-size:1.06rem;color:var(--color-text-strong)}
+.article-body h2{color:var(--color-text-strong);font-size:1.55rem;line-height:1.25;margin:2.3rem 0 .85rem;padding-top:.2rem;scroll-margin-top:105px}
+.article-body h2:first-of-type{margin-top:1.6rem}
+.article-body h3{color:var(--color-text-strong);font-size:1.15rem;line-height:1.35;margin:1.6rem 0 .55rem;scroll-margin-top:105px}
+.article-body p{margin-bottom:1.1rem}
+.article-body ul,.article-body ol{margin:0 0 1.4rem 1.25rem}
+.article-body li{margin-bottom:.55rem;padding-left:.15rem}
+
+.highlight-box,.highlight,.callout{background:var(--color-surface-soft)!important;border:1px solid #cfe7e1!important;border-left:5px solid var(--brand-primary)!important;border-radius:12px!important;padding:1.15rem 1.2rem!important;margin:1.5rem 0!important;color:var(--color-text)!important}
+.affiliate-box{background:var(--color-surface-accent)!important;border:1px solid #ead7b4!important;border-left:5px solid var(--brand-accent)!important;border-radius:12px!important;padding:1.2rem!important;margin:1.5rem 0!important}
+.affiliate-box-title{color:#725b34!important;font-weight:800!important;margin-bottom:.4rem!important}
+.field-note{background:#fbfcfc;border:1px dashed var(--color-border-strong);border-radius:12px;padding:1.05rem 1.15rem;margin:1.5rem 0}
+.field-note strong{color:var(--brand-primary)}
+.question-box{background:var(--color-surface-inverse);color:#edf3f2;border-radius:14px;padding:1.35rem;margin:1.7rem 0}
+.question-box strong{color:#efd59f}
+.question-box p:last-child{margin-bottom:0}
+
+.checklist{background:var(--color-page);border:1px solid var(--color-border);border-radius:12px;padding:1.2rem;margin-top:1rem}
+.checklist-item{display:flex;gap:.75rem;margin-bottom:1rem}
+.checklist-item:last-child{margin-bottom:0}
+
+.comparison-table-wrapper{overflow-x:auto;margin:1.6rem 0}
+.comparison-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.comparison-table th,.comparison-table td{padding:.75rem .85rem;border:1px solid var(--color-border);text-align:left;vertical-align:top}
+.comparison-table th{background:var(--color-surface-soft);color:var(--color-text-strong)}
+
+.article-figure{margin:1.8rem 0}
+.article-figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--color-border);box-shadow:var(--shadow-card)}
+.article-figure figcaption{font-size:.82rem;color:var(--color-text-muted);margin-top:.55rem;line-height:1.45}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.78rem 1rem;border-radius:10px;font-size:.91rem;font-weight:750}
+.btn-primary{background:var(--brand-primary);color:var(--color-text-inverse)}
+.btn-primary:hover{background:var(--brand-primary-hover);color:var(--color-text-inverse)}
+.btn-affiliate{background:var(--brand-accent);color:var(--color-on-accent)}
+.btn-affiliate:hover{background:#b9975c;color:var(--color-on-accent)}
+
+.next-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.3rem}
+.next-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:14px;padding:1.1rem;box-shadow:var(--shadow-card)}
+.next-card span{display:block;color:var(--brand-primary);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.next-card strong{color:var(--color-text-strong);line-height:1.35}
+
+.sidebar{position:sticky;top:88px}
+.side-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.15rem;box-shadow:var(--shadow-card);margin-bottom:1rem}
+.side-card h2{font-size:1rem;color:var(--color-text-strong);margin-bottom:.65rem}
+.side-card ul{list-style:none}
+.side-card li+li{margin-top:.55rem}
+.side-card a{font-size:.88rem;line-height:1.35}
+.side-card p{font-size:.88rem;color:var(--color-text-muted)}
+
+footer{background:var(--color-footer-bg);color:var(--color-text-inverse-muted);padding:2.4rem 1.5rem;text-align:center;font-size:.875rem;border-top:4px solid var(--brand-accent)}
+footer a{color:#e2ebe9}
+.footer-tagline{color:#dfc596;font-weight:650;margin-top:.65rem}
+
+@media(max-width:900px){
+  .content-grid{grid-template-columns:1fr}
+  .sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .side-card{margin:0}
+}
+@media(max-width:720px){
+  .nav-container{flex-direction:column;gap:.7rem;padding:.7rem 1rem}
+  nav ul{flex-wrap:wrap;justify-content:center;gap:.55rem 1rem}
+  .article-hero{padding:3.6rem 1rem 3rem}
+  .page-wrap{padding:2rem 1rem 3rem}
+  .article-body{padding:1.35rem}
+  .sidebar,.next-links{grid-template-columns:1fr}
+}
+
+.skip-link{position:fixed;left:1rem;top:.75rem;z-index:9999;padding:.7rem 1rem;border-radius:10px;background:var(--brand-primary);color:var(--color-text-inverse);font-weight:800;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0);color:var(--color-text-inverse);outline:3px solid var(--brand-accent);outline-offset:3px}
+main:focus{outline:none}
+</style>
+
+<link rel="stylesheet" href="assets/css/article-layout-v2.css">
+<link rel="stylesheet" href="assets/css/sidebar-v2.css">
+
+<style>
+.lab-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:1rem;margin:1.6rem 0}
+.lab-pair .article-figure{margin:0;min-width:0}
+.lab-pair .article-figure img{height:auto;max-width:100%}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Comment je pilote mes deux sèche-serviettes avec Home Assistant",
+  "description": "Chez moi, deux sèche-serviettes suivent des plannings distincts. Je montre comment Versatile Thermostat régule la chauffe et comment je lance un boost de 30 min.",
+  "inLanguage": "fr-FR",
+  "mainEntityOfPage": "https://domorepere.fr/seche-serviette-home-assistant.html",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "name": "Yohann DESCAMPS"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DomoRepère",
+    "url": "https://domorepere.fr/"
+  },
+  "image": [
+    "https://domorepere.fr/assets/images/seche-serviette-parents.webp",
+    "https://domorepere.fr/assets/images/seche-serviette-enfants.webp"
+  ]
+}
+</script>
+</head>
+<body class="page-article article-classic">
+
+<a class="skip-link" href="#contenu-principal">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="assets/brand/logo.png" alt="Logo DomoRepère">
+      <span>Domo<strong>Repère</strong></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#quiz">Guide interactif</a></li>
+        <li><a class="active" href="articles.html">Guides &amp; articles</a></li>
+        <li><a href="mon-installation.html">Le Lab</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="contenu-principal" tabindex="-1">
+<section class="article-hero">
+  <div class="article-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Accueil</a> › <a href="mon-installation.html">Le Lab</a> › Chauffage</div>
+    <div class="eyebrow">Le Lab • Retour d’expérience</div>
+    <h1>Comment je pilote mes deux sèche-serviettes avec Home Assistant</h1>
+    <p class="lead">Une douche en dehors des horaires habituels ? Un appui sur un bouton suffit pour demander 24 °C pendant 30 minutes. Le détail qui compte pour moi, c’est ce qui se passe à la fin de la demi-heure.</p>
+    <div class="meta"><span>⏱️ 4 min</span><span>🗓️ Publié le 26 décembre 2026</span><span>Yohann Descamps</span></div>
+  </div>
+</section>
+
+<div class="page-wrap"><div class="content-grid"><div class="article-shell">
+<article class="article-body">
+<p>Le soir, les deux salles de bains ne servent pas à la même heure. Chez moi, le créneau des enfants commence une heure avant celui des parents. Programmer les deux sèche-serviettes ensemble aurait été plus simple, mais j’aurais demandé du chauffage dans une pièce alors que tout le monde utilisait l’autre.</p>
+<p>J’ai donc séparé les plannings dans Home Assistant. Et pour les jours où personne ne suit le planning, j’ai prévu un bouton par salle de bains.</p>
+
+<h2 id="planning">Deux plannings pour deux salles de bains</h2>
+<p>Au départ, mes automatisations envoyaient directement un ordre au fil pilote. Aujourd’hui, je leur demande de choisir un profil dans <strong>Versatile Thermostat</strong>. Chaque thermostat dispose de sa propre mesure de température. C’est lui qui détermine ensuite s’il faut demander de la chaleur.</p>
+<p>Pour le fonctionnement habituel, j’ai retenu trois règles, dans cet ordre.</p>
+<ol>
+<li><strong>En mode Vacances</strong>, le planning sélectionne le profil Hors gel, même si un créneau est ouvert.</li>
+<li><strong>Pendant un créneau</strong>, il sélectionne le profil Boost du thermostat de la pièce concernée.</li>
+<li><strong>En dehors des créneaux</strong>, il revient en Éco, avec une consigne de 18 °C chez moi.</li>
+</ol>
+<p>Le matin, les deux plannings peuvent coïncider. Le soir, ils sont décalés. Si je veux changer l’heure de la douche des enfants, je modifie uniquement leur calendrier hebdomadaire. Je n’ai pas besoin de toucher à la régulation ni au bouton.</p>
+
+<h2 id="lecture">Pourquoi je vois Éco et Hors gel en même temps</h2>
+<p>Sur ces captures, je commence par lire les deux températures. Le grand chiffre indique la consigne. Le petit chiffre à côté du thermomètre indique la température mesurée dans la pièce.</p>
+<div class="lab-pair">
+<figure class="article-figure"><img src="assets/images/seche-serviette-parents.webp" width="447" height="470" loading="lazy" decoding="async" alt="Thermostat côté parents en Éco à 18 °C, pièce à 21,4 °C et commande FrostProtection au-dessus."><figcaption>Côté parents, il fait 21,4 °C. Le thermostat indique « Inactif ».</figcaption></figure>
+<figure class="article-figure"><img src="assets/images/seche-serviette-enfants.webp" width="448" height="450" loading="lazy" decoding="async" alt="Thermostat côté enfants en Éco à 18 °C, pièce à 21,3 °C et commande FrostProtection en dessous."><figcaption>Côté enfants, il fait 21,3 °C. La commande du fil pilote apparaît sous le thermostat.</figcaption></figure>
+</div>
+<p>Dans les deux cas, la température ambiante dépasse déjà les 18 °C demandés. Le profil <strong>Éco</strong> reste sélectionné dans Versatile Thermostat. La ligne rose affiche, elle, l’ordre envoyé à l’appareil par mon installation, <strong>FrostProtection</strong> (hors gel). À cet instant, le thermostat ne demande pas de chauffe.</p>
+<p>Voir « Hors gel » sur cette ligne ne veut donc pas dire que la maison est passée en mode Vacances. Pour comprendre les différents ordres que le radiateur peut recevoir, j’ai détaillé le principe dans mon <a href="fil-pilote-domotique.html">guide du fil pilote en domotique</a>.</p>
+
+<h2 id="bouton">Un bouton pour les douches imprévues</h2>
+<p>Le profil Boost prévu au planning et le coup de pouce manuel portent le même nom à la maison. Dans Home Assistant, j’ai choisi deux fonctionnements différents. Le planning appelle un profil enregistré. Le bouton Zigbee, lui, fixe directement une consigne temporaire.</p>
+<ul>
+<li><strong>Un appui</strong> demande 24 °C et enregistre une heure de fin 30 minutes plus tard.</li>
+<li><strong>Un nouvel appui simple</strong> recalcule la fin à partir de ce dernier appui.</li>
+<li><strong>Un double appui</strong> annule le boost en cours et redonne la main au planning.</li>
+</ul>
+<div class="highlight-box"><strong>Les 30 minutes concernent la consigne.</strong> La pièce peut rester sous les 24 °C à la fin du boost. À l’inverse, si elle est déjà assez chaude, le thermostat peut rester inactif. Pour sécher une serviette dans une pièce chaude, cette limite compte.</div>
+
+<h2 id="retour">Que se passe-t-il si le planning change entre-temps ?</h2>
+<p>Imaginons que j’appuie à 17 h 50 et que le créneau du soir commence à 18 h. Avant l’appui, la salle de bains était en Éco. Si je rétablissais simplement le profil précédent à 18 h 20, je couperais la demande de confort en plein créneau.</p>
+<p>À la fin du boost, mon automatisation relance donc celle du planning. Elle vérifie le mode de la maison et le créneau <strong>à ce moment-là</strong>. Dans cet exemple, elle reprend le profil Boost programmé. Si le créneau est terminé, elle revient en Éco, sauf si le mode Vacances demande le hors gel.</p>
+<p>J’ai aussi prévu une vérification de l’heure de fin au démarrage de Home Assistant et toutes les minutes. La reprise suppose que le thermostat soit prêt, que l’automatisation du planning soit activée et que les états nécessaires soient disponibles.</p>
+
+<h2 id="bilan">Ce que je vérifie quand le sèche-serviette reste froid</h2>
+<p>Je regarde d’abord la température de la pièce et la consigne. Ensuite, je vérifie le profil sélectionné et l’ordre du fil pilote. Si la consigne est bien passée à 24 °C, je sais que la demande a été prise en compte par le thermostat. Pour savoir si l’appareil chauffe réellement, il me faut encore contrôler l’appareil lui-même ou mesurer sa consommation.</p>
+<p>C’est aussi la limite de mes captures. Elles montrent comment les deux thermostats réagissent quand les pièces sont déjà chaudes. Elles ne permettent pas de chiffrer une économie d’électricité ni le temps nécessaire pour sécher une serviette.</p>
+<p>Pour reproduire cette logique, les deux références utiles sont la <a href="https://www.home-assistant.io/integrations/schedule/">documentation des plannings Home Assistant</a> et le <a href="https://github.com/jmcollin78/versatile_thermostat">projet Versatile Thermostat</a>. Les températures et les durées sont mes réglages personnels.</p>
+</article>
+
+<div class="next-links">
+  <a class="next-card" href="fil-pilote-domotique.html"><span>Chauffage</span><strong>Comprendre le fil pilote →</strong></a>
+  <a class="next-card" href="mon-installation.html"><span>Le Lab</span><strong>Découvrir mon installation →</strong></a>
+</div>
+
+</div>
+
+<aside class="sidebar" aria-label="Repères de lecture">
+  <section class="side-card toc-card">
+    <button class="toc-toggle" type="button" aria-expanded="true" aria-controls="article-toc">
+      <span><span class="side-kicker">Sommaire</span><strong>Dans ce guide</strong></span>
+      <span class="toc-chevron" aria-hidden="true"></span>
+    </button>
+    <nav class="toc-nav" id="article-toc" aria-label="Sommaire de l’article"><ol>
+<li><a href="#planning">Deux plannings pour deux salles de bains</a></li>
+<li><a href="#lecture">Pourquoi je vois Éco et Hors gel en même temps</a></li>
+<li><a href="#bouton">Un bouton pour les douches imprévues</a></li>
+<li><a href="#retour">Que se passe-t-il si le planning change entre-temps ?</a></li>
+<li><a href="#bilan">Ce que je vérifie quand le sèche-serviette reste froid</a></li>
+</ol></nav>
+  </section>
+
+  <section class="side-card takeaway-card">
+  <span class="side-kicker">À retenir</span>
+  <h2>À la fin du boost</h2>
+  <p>Je relis le planning en cours pour tenir compte des changements survenus pendant les 30 minutes.</p>
+  <a class="btn btn-primary" href="mon-installation.html">Explorer le Lab</a>
+</section>
+</aside>
+
+</div></div>
+</main>
+
+<footer>
+  <p>© 2026 DomoRepère. Édité par Yohann DESCAMPS. Tous droits réservés.</p>
+  <p style="margin-top:.45rem"><a href="index.html#contact">Contact</a> — <a href="mentions-legales.html">Mentions légales</a> — <a href="politique-de-confidentialite.html">Politique de confidentialité</a></p>
+  <div class="footer-tagline">Comprendre • Choisir • Installer • Automatiser • Entretenir</div>
+</footer>
+
+<script src="assets/js/article-layout-v2.js" defer></script>
+<script src="assets/js/sidebar-v2.js" defer></script>
+</body>
+</html>

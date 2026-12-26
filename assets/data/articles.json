@@ -1,6 +1,28 @@
 {
   "articles": [
     {
+      "title": "Comment je pilote mes deux sèche-serviettes avec Home Assistant",
+      "url": "seche-serviette-home-assistant.html",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "category": "Le Lab • Chauffage",
+      "summary": "Chez moi, deux sèche-serviettes suivent des plannings distincts. Je montre comment Versatile Thermostat régule la chauffe et comment je lance un boost de 30 min.",
+      "keywords": [
+        "sèche-serviette Home Assistant",
+        "Versatile Thermostat",
+        "fil pilote",
+        "boost manuel",
+        "planning",
+        "Zigbee",
+        "salle de bains"
+      ],
+      "related": [
+        "fil-pilote-domotique.html",
+        "home-assistant-vs-jeedom.html",
+        "protocole-zigbee.html"
+      ]
+    },
+    {
       "title": "Contact sec en domotique : à quoi sert-il et quelle différence avec un relais classique ?",
       "url": "contact-sec-domotique.html",
       "datePublished": "2026-12-10",
